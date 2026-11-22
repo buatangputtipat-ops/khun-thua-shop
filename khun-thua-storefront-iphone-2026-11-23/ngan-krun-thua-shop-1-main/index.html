@@ -538,6 +538,183 @@ a:focus-visible,button:focus-visible,input:focus-visible,select:focus-visible,te
   .jar-chocolate{right:24px}
 }
 
+
+
+/* ======================================================================
+   KRUN THUA — cross-device responsive foundation
+   Targets: narrow phones, large phones, tablets, laptops and wide desktops.
+   Uses the content box (not 100vw) to avoid scrollbar-induced right clipping.
+   ====================================================================== */
+:root{--kt-page-gutter:clamp(16px,4vw,58px);--kt-safe-bottom:env(safe-area-inset-bottom,0px)}
+html{max-width:100%;overflow-x:hidden;scroll-padding-top:100px}
+body{max-width:100%;overflow-x:hidden}
+img,svg,video,canvas{max-width:100%}
+button,a,input,select,textarea{-webkit-tap-highlight-color:transparent}
+.top-in{width:100%;min-width:0;display:grid;grid-template-columns:minmax(190px,max-content) minmax(0,1fr) max-content;align-items:center;gap:clamp(12px,2vw,28px)}
+.top-in>.brand{min-width:0;max-width:100%;white-space:nowrap}
+.top-in>.brand span{min-width:0}
+.top-in>.main-nav{min-width:0;max-width:100%;gap:clamp(12px,2vw,30px)}
+.top-in>.main-nav a{white-space:nowrap}
+.top-in>.top-right{min-width:0;max-width:100%;display:flex;align-items:center;justify-content:flex-end;flex-wrap:wrap;gap:7px}
+.top-in>.top-right>*{flex:0 0 auto;min-width:0}
+.wrap{width:100%;max-width:none;min-width:0;padding-inline:var(--kt-page-gutter)}
+.hero-editorial{
+  width:calc(100% + var(--kt-page-gutter) + var(--kt-page-gutter));max-width:none;min-width:0;
+  margin-left:calc(0px - var(--kt-page-gutter));margin-right:calc(0px - var(--kt-page-gutter));box-sizing:border-box;
+  grid-template-columns:minmax(0,.82fr) minmax(0,1.18fr);
+  gap:clamp(10px,2vw,30px);overflow:hidden;
+  min-height:clamp(520px,48vw,760px);
+}
+.hero-editorial>*{min-width:0;max-width:100%}
+.hero-copy{width:100%;max-width:100%;min-width:0;overflow-wrap:anywhere}
+.hero h1{font-size:clamp(58px,8.2vw,132px);letter-spacing:-.065em;overflow-wrap:normal}
+.hero-subtitle{font-size:clamp(19px,2.1vw,30px)!important;overflow-wrap:anywhere}
+.hero-description{max-width:100%!important}
+.hero-stage{position:relative;width:100%;max-width:100%;min-width:0;min-height:clamp(410px,43vw,650px);overflow:hidden;box-sizing:border-box;isolation:isolate}
+.butter-flow-real{left:-7%;top:3%;width:114%;height:92%;max-width:none;object-fit:contain}
+.floating-jar{height:auto;object-fit:contain;max-height:78%;transform-origin:50% 70%}
+.jar-original{left:37%;top:5%;width:clamp(150px,21vw,300px);max-width:34%}
+.jar-pistachio{left:5%;top:32%;width:clamp(130px,18vw,255px);max-width:30%}
+.jar-chocolate{right:5%;left:auto;top:32%;width:clamp(130px,18vw,255px);max-width:30%}
+.tag-pistachio{left:2%;bottom:5%;max-width:30%}
+.tag-original{left:43%;bottom:1%;max-width:28%}
+.tag-chocolate{right:2%;left:auto;bottom:5%;max-width:30%}
+.hero-bottom-wave{left:0;width:100%;max-width:100%;clip-path:ellipse(56% 60% at 50% 100%)}
+.story-band,#my-orders,.foot,.demo-faq{min-width:0;max-width:100%}
+.layout{grid-template-columns:minmax(0,1fr) minmax(280px,350px)}
+.layout>*{min-width:0}
+.products{grid-template-columns:repeat(auto-fit,minmax(min(100%,260px),1fr))}
+.product,.product-info,.product-bottom{min-width:0}
+.product h3,.description,.sku{overflow-wrap:anywhere}
+.cart-drawer{width:min(460px,100%);max-width:100%;padding-bottom:var(--kt-safe-bottom)}
+.mascot-widget{right:max(8px,env(safe-area-inset-right,0px));bottom:calc(8px + var(--kt-safe-bottom))}
+@media(min-width:761px){
+  .hero-editorial{--kt-hero-edge:clamp(28px,4vw,76px)}
+  .hero-stage{justify-self:start;width:calc(100% + var(--kt-hero-edge));max-width:none;margin-right:calc(0px - var(--kt-hero-edge))}
+}
+@media(min-width:761px) and (max-width:1100px){
+  .hero-editorial{--kt-hero-edge:28px}
+  .top-in{grid-template-columns:minmax(0,1fr) max-content;grid-template-rows:auto auto;gap:8px 14px;padding-inline:clamp(18px,3vw,34px)}
+  .top-in>.brand{grid-column:1;grid-row:1}
+  .top-in>.top-right{grid-column:2;grid-row:1}
+  .top-in>.main-nav{grid-column:1/-1;grid-row:2;justify-content:center;width:100%;padding:2px 0 5px;gap:clamp(18px,4vw,38px)}
+  .hero-editorial{grid-template-columns:minmax(0,.78fr) minmax(0,1.22fr);min-height:620px;padding:44px 28px 78px}
+  .hero h1{font-size:clamp(58px,7.5vw,88px)}
+  .hero-stage{min-height:490px}
+  .jar-original{width:clamp(150px,22vw,220px)}
+  .jar-pistachio,.jar-chocolate{width:clamp(130px,18vw,185px)}
+  .layout{grid-template-columns:minmax(0,1fr) minmax(260px,310px)}
+}
+@media(max-width:760px){
+  :root{--kt-page-gutter:13px}
+  html{scroll-padding-top:145px}
+  .top{position:sticky;top:0}
+  .top-in{display:grid;grid-template-columns:minmax(0,1fr);grid-template-rows:auto auto auto;width:100%;gap:7px;padding:9px 13px 7px;min-height:0}
+  .top-in>.brand{grid-column:1;grid-row:1;justify-self:center;width:auto;max-width:100%;font-size:17px;gap:8px}
+  .top-in>.brand img{width:37px;height:37px;flex:0 0 37px}
+  .top-in>.top-right{grid-column:1;grid-row:2;justify-self:center;width:100%;max-width:100%;display:flex;justify-content:center;align-items:center;flex-wrap:wrap;gap:6px;margin:0}
+  .top-in>.top-right .signup-top{display:none!important}
+  .top-in>.top-right .member-top{font-size:10px!important;line-height:1.25;padding:7px 9px!important;white-space:nowrap}
+  .top-in>.top-right .cart-trigger{min-height:38px;padding:7px 10px;white-space:nowrap}
+  .top-in>.top-right .kt-language-switch{margin:0;max-width:100%}
+  .top-in>.main-nav{grid-column:1;grid-row:3;display:flex;justify-content:space-between;align-items:center;gap:clamp(6px,2.2vw,16px);width:100%;min-width:0;margin:0;padding:1px 0 2px;overflow-x:auto;overscroll-behavior-inline:contain;scrollbar-width:none}
+  .top-in>.main-nav::-webkit-scrollbar{display:none}
+  .top-in>.main-nav a{flex:0 0 auto;font-size:clamp(9px,2.5vw,11px);padding:6px 0;white-space:nowrap}
+  .hero-editorial{display:flex;flex-direction:column;gap:0;min-height:0;padding:28px 14px 72px;border-radius:0}
+  .hero-copy{order:1;width:100%;max-width:100%;text-align:center;padding:0 3px}
+  .hero-copy .eyebrow{font-size:clamp(8px,2.3vw,10px);letter-spacing:clamp(1px,.45vw,2px);overflow-wrap:anywhere}
+  .hero h1{display:block;font-size:clamp(40px,11.8vw,78px);line-height:.86;letter-spacing:-.065em;margin:17px 0 12px}
+  .hero h1 span+span{margin-left:clamp(4px,2vw,10px)}
+  .hero-subtitle{font-size:clamp(18px,5vw,24px)!important;line-height:1.2!important;margin:17px 0 0!important}
+  .hero-description{font-size:clamp(11px,3vw,13px)!important;line-height:1.65!important;margin:10px auto 0!important;max-width:100%!important}
+  .hero-button{margin-top:16px;padding:13px 23px;min-height:44px}
+  .hero-stage{order:2;width:100%;max-width:100%;margin:8px 0 0;min-width:0;min-height:clamp(345px,94vw,455px);height:auto;overflow:hidden}
+  .butter-flow-real{left:-10%;top:4%;width:120%;height:90%;max-width:none}
+  .jar-original{left:34%;right:auto;top:3%;width:34%;max-width:36%;height:auto}
+  .jar-pistachio{left:6%;right:auto;top:34%;width:29%;max-width:31%;height:auto}
+  .jar-chocolate{right:6%;left:auto;top:34%;width:29%;max-width:31%;height:auto}
+  .tag-pistachio{left:0;bottom:7%;max-width:31%}
+  .tag-original{left:40%;bottom:1%;max-width:27%}
+  .tag-chocolate{right:0;left:auto;bottom:7%;max-width:32%}
+  .hero-bottom-wave{left:0;width:100%}
+  .layout{grid-template-columns:minmax(0,1fr);gap:14px}
+  .cart-panel{position:static;top:auto}
+  .products{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+  .product{padding:10px}
+  .product-art{height:clamp(150px,42vw,220px)}
+  .product-info{padding:11px 3px 4px}
+  .product h3{font-size:clamp(12px,3.4vw,15px)}
+  .product-bottom{align-items:stretch;flex-direction:column;gap:8px}
+  .shop-head{align-items:flex-start;flex-direction:column;gap:5px}
+  .shop-tools,.shop-control-group{min-width:0;max-width:100%}
+  .story-band{grid-template-columns:54px minmax(0,1fr);gap:12px;padding:18px 14px;margin:35px 0 12px}
+  .story-mark{width:52px;height:52px}
+  .story-link{grid-column:2;justify-self:start;white-space:normal}
+  #my-orders{margin-top:34px}
+  .foot{padding-bottom:calc(30px + var(--kt-safe-bottom))}
+  input,select,textarea{font-size:16px!important}
+  .field input,.field select,.field textarea{min-height:44px}
+  .mascot-widget{right:8px;bottom:calc(8px + var(--kt-safe-bottom));width:78px;height:105px}
+  .mascot-trigger,.mascot-widget .hero-mascot{width:78px!important;height:105px!important}
+}
+@media(max-width:430px){
+  :root{--kt-page-gutter:12px}
+  .top-in{padding-inline:10px;gap:6px}
+  .top-in>.brand{font-size:16px;gap:7px}
+  .top-in>.brand img{width:34px;height:34px;flex-basis:34px}
+  .top-in>.top-right{gap:4px}
+  .top-in>.top-right .member-top{font-size:9px!important;padding:7px 8px!important}
+  .top-in>.top-right .cart-trigger{padding:7px 8px;gap:5px}
+  .top-in>.main-nav{gap:8px}
+  .top-in>.main-nav a{font-size:9px}
+  .hero-editorial{padding-inline:12px}
+  .hero-stage{width:100%;max-width:100%;margin-left:0;min-height:clamp(330px,91vw,390px)}
+  .products{grid-template-columns:1fr}
+  .product{display:grid;grid-template-columns:minmax(112px,36%) minmax(0,1fr);align-items:center;gap:10px}
+  .product-art{height:170px;min-width:0}
+  .product-info{min-width:0;padding:8px 2px}
+  .product-bottom{display:grid;gap:7px}
+  .tag-pistachio,.tag-chocolate,.tag-original{font-size:clamp(6px,1.8vw,8px);letter-spacing:.8px;padding:5px 6px}
+}
+@media(max-width:360px){
+  .top-in>.brand{font-size:14px}
+  .top-in>.top-right .member-top{font-size:8px!important;padding:6px 7px!important}
+  .top-in>.top-right .cart-trigger{padding:6px 7px}
+  .top-in>.main-nav{gap:6px}
+  .top-in>.main-nav a{font-size:8px}
+  .hero h1{font-size:clamp(36px,11.5vw,42px)}
+  .hero-stage{min-height:330px}
+}
+@media(min-width:761px) and (max-width:900px){
+  .hero-editorial{--kt-hero-edge:22px;min-height:570px;padding:36px 22px 70px}
+  .hero h1{font-size:clamp(52px,7vw,68px)}
+  .hero-stage{min-height:440px}
+  .jar-original{width:clamp(135px,20vw,180px)}
+  .jar-pistachio,.jar-chocolate{width:clamp(115px,17vw,155px)}
+}
+@supports (overflow:clip){html,body{overflow-x:clip}}
+@supports (height:100svh){.hero-editorial{min-height:min(790px,calc(100svh - 76px))}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*,*::before,*::after{scroll-behavior:auto!important;animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important}}
+
+/* Mobile-only hero adjustment: make the peanut-butter ribbon visibly larger on phones.
+   Desktop sizing is intentionally unchanged. Keep the artwork clipped to the hero stage,
+   with product jars rendered above it. */
+@media(max-width:760px){
+  .butter-flow-real{
+    left:-25%;top:1%;width:150%;height:96%;max-width:none;
+    opacity:.96;object-fit:contain;z-index:0!important;
+  }
+}
+@media(max-width:430px){
+  .butter-flow-real{
+    left:-34%;top:0;width:168%;height:98%;max-width:none;
+    opacity:.98;object-fit:contain;z-index:0!important;
+  }
+}
+@media(max-width:360px){
+  .butter-flow-real{left:-38%;width:176%;height:98%}
+}
+
 </style></head><body>
 <a class="skip-link" href="#mainContent">ข้ามไปยังเนื้อหาหลัก</a>
 <header class="top" id="top">
