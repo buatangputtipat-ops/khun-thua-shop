@@ -1,0 +1,4 @@
+-- Khun Thua Shop database schema
+-- โครงสร้างฐานข้อมูลฉบับที่ใช้งานในโปรเจกต์นี้อยู่ใน supabase/migrations/
+-- โปรดใช้ไฟล์ migration ตามลำดับเวลา และตรวจสอบกับ Supabase project ก่อนรัน
+-- ไฟล์นี้ไม่ใช่สคริปต์สร้างตาราง และตั้งใจไม่ทำซ้ำ schema จาก migration

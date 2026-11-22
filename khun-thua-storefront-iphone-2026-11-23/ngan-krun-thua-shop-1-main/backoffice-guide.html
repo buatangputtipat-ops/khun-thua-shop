@@ -1,0 +1,253 @@
+<!doctype html>
+<html lang="th">
+<head>
+  <meta charset="utf-8">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;500;600;700&family=IBM+Plex+Sans+Thai+Looped:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="light">
+  <title>คู่มือระบบจัดการคลังสินค้า · คุณถั่ว</title>
+  <style>
+    :root{--brown:#493326;--accent:#a3542f;--paper:#f6f2eb;--card:#fffdf9;--ink:#30261f;--muted:#75695f;--line:#e8dfd4;--green:#3d7659;--amber:#a56a23}
+    *{box-sizing:border-box}
+    body{margin:0;background:var(--paper);color:var(--ink);font:15px/1.7 "IBM Plex Sans Thai Looped","IBM Plex Sans",sans-serif}
+    a{color:inherit}
+    .wrap{width:min(1060px,100% - 32px);margin:0 auto;padding:24px 0 56px}
+    .toolbar{display:flex;justify-content:space-between;align-items:center;gap:12px;margin-bottom:16px}
+    .toolbar a,.toolbar button{display:inline-flex;align-items:center;justify-content:center;min-height:42px;border:1px solid var(--line);border-radius:9px;padding:8px 13px;background:var(--card);color:var(--ink);font:inherit;font-size:13px;text-decoration:none;cursor:pointer}
+    .toolbar .primary{background:var(--accent);border-color:var(--accent);color:white}
+    .hero,.panel{background:var(--card);border:1px solid var(--line);border-radius:16px}
+    .hero{position:relative;overflow:hidden;padding:clamp(22px,5vw,46px);border-top:4px solid var(--accent)}
+    .hero-grid{display:grid;grid-template-columns:1.2fr .8fr;align-items:center;gap:20px}
+    .eyebrow{font-size:11px;font-weight:750;letter-spacing:.13em;color:var(--accent)}
+    h1{font-size:clamp(28px,5vw,42px);line-height:1.2;margin:8px 0 10px;color:var(--brown)}
+    h2{font-size:21px;line-height:1.35;margin:0 0 7px;color:var(--brown)}
+    h3{font-size:16px;line-height:1.4;margin:0 0 5px}
+    p{margin:0 0 12px}
+    .muted{color:var(--muted)}
+    .hero-art{width:min(100%,360px);justify-self:center}
+    .badge{display:inline-flex;align-items:center;gap:7px;border-radius:20px;background:#fbf0df;color:#765322;padding:6px 11px;font-size:12px;font-weight:700}
+    .panel{padding:clamp(18px,3vw,27px);margin-top:16px}
+    .section-intro{color:var(--muted);font-size:13px;margin:0 0 17px}
+    .flow{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:10px}
+    .flow-step{position:relative;min-width:0;background:#faf7f2;border:1px solid var(--line);border-radius:12px;padding:12px 9px;text-align:center}
+    .flow-step:not(:last-child)::after{content:"";position:absolute;z-index:1;right:-11px;top:31px;width:12px;height:2px;background:#c9ae96}
+    .flow-step svg{width:42px;height:42px;margin:0 auto 5px;display:block}
+    .flow-step b{display:block;font-size:12px}
+    .flow-step span{font-size:10px;color:var(--muted);line-height:1.4;display:block;margin-top:3px}
+    .layout{display:grid;grid-template-columns:1fr 1fr;gap:18px;align-items:center}
+    .layout-figure{width:100%;height:auto;display:block;background:#f8f4ee;border:1px solid var(--line);border-radius:12px}
+    .layout-figure text{font-family:Inter,"Noto Sans Thai",system-ui,sans-serif}
+    .checklist{display:grid;gap:10px;padding:0;margin:0;list-style:none}
+    .checklist li{display:grid;grid-template-columns:30px 1fr;gap:10px;align-items:start}
+    .checklist li>span:first-child{width:28px;height:28px;display:grid;place-items:center;background:#f3e5db;border-radius:50%;color:var(--accent);font-weight:800;font-size:12px}
+    .checklist b{display:block}
+    .steps{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+    .step{display:grid;grid-template-columns:50px 1fr;gap:13px;padding:16px;background:#faf7f2;border:1px solid var(--line);border-radius:12px}
+    .step-icon{width:48px;height:48px;display:grid;place-items:center;border-radius:12px;background:#f3e5db;color:var(--accent)}
+    .step-icon svg{width:27px;height:27px}
+    .step p{font-size:13px;color:var(--muted);margin:4px 0 0}
+    .step .tip{color:#765322;background:#fbf0df;border-radius:7px;padding:7px 9px;margin-top:8px;font-size:12px}
+    .role-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}
+    .role{border:1px solid var(--line);border-radius:10px;padding:13px;background:#faf7f2}
+    .role b{color:var(--accent)}
+    .warning{background:#fbf0df;border-left:4px solid var(--amber);border-radius:0 10px 10px 0;padding:14px 16px;color:#664b22}
+    .warning strong{display:block;margin-bottom:4px}
+    .support{display:flex;gap:10px;flex-wrap:wrap;margin-top:14px}
+    .support a{display:inline-flex;align-items:center;min-height:42px;padding:8px 13px;border:1px solid var(--line);border-radius:9px;background:var(--card);text-decoration:none;font-size:13px}
+    .support a.primary{background:var(--accent);border-color:var(--accent);color:white}
+    .footer{text-align:center;color:var(--muted);font-size:12px;margin-top:20px}
+    @media(max-width:760px){.hero-grid,.layout{grid-template-columns:1fr}.hero-art{width:min(80%,300px);order:-1}.flow{grid-template-columns:repeat(3,minmax(0,1fr))}.flow-step:nth-child(3)::after{display:none}.role-grid{grid-template-columns:1fr}}
+    @media(max-width:520px){.wrap{width:min(100% - 22px,1060px);padding-top:12px}.toolbar{align-items:stretch}.toolbar a,.toolbar button{flex:1}.flow{grid-template-columns:repeat(2,minmax(0,1fr))}.flow-step:nth-child(2n)::after{display:none}.steps{grid-template-columns:1fr}.step{grid-template-columns:42px 1fr;padding:13px}.step-icon{width:40px;height:40px}}
+    @media print{body{background:white;font-size:11pt}.wrap{width:100%;padding:0}.toolbar{display:none}.hero,.panel{box-shadow:none;break-inside:avoid}.panel{margin-top:10px;padding:16px}.flow-step{padding:8px}.step{padding:10px}.footer{margin-top:10px}a{text-decoration:none}}
+    .skip-link{position:absolute;left:14px;top:-60px;z-index:1000;padding:10px 14px;background:var(--brown);color:#fff;border-radius:6px;text-decoration:none;font-weight:700}.skip-link:focus{top:14px}
+    a:focus-visible,button:focus-visible{outline:3px solid #b46d42;outline-offset:3px}
+  </style>
+</head>
+<body>
+  <a class="skip-link" href="#mainContent">ข้ามไปยังเนื้อหาหลัก</a>
+  <main class="wrap" id="mainContent">
+    <nav class="toolbar" aria-label="การนำทางคู่มือ">
+      <a href="backoffice.html">← กลับไปหลังบ้าน</a>
+      <button class="primary" type="button" onclick="window.print()">พิมพ์ / บันทึก PDF</button>
+    </nav>
+
+    <header class="hero">
+      <div class="hero-grid">
+        <div>
+          <div class="eyebrow">คู่มือทีมงาน · BACK OFFICE</div>
+          <h1>คู่มือการใช้งาน<br>ระบบหลังบ้าน</h1>
+          <p class="muted">คู่มือสำหรับพนักงานและผู้ดูแลระบบ ครอบคลุมการตรวจรับสินค้า การจัดการล็อต และการดำเนินการตามคำสั่งซื้อ</p>
+          <span class="badge">โหมดสาธิตเท่านั้น · ไม่มีการชำระเงินจริงหรือส่งพัสดุจริง</span>
+        </div>
+        <svg class="hero-art" viewBox="0 0 360 245" role="img" aria-labelledby="heroTitle heroDesc">
+          <title id="heroTitle">ภาพรวมการทำงานหลังบ้าน</title>
+          <desc id="heroDesc">กล่องออเดอร์เดินทางผ่านการตรวจสอบ หยิบ แพ็ก และสถานะจัดส่งจำลอง</desc>
+          <rect x="14" y="24" width="332" height="198" rx="22" fill="#faf7f2" stroke="#e8dfd4"/>
+          <path d="M66 126H293" stroke="#d7b59c" stroke-width="5" stroke-linecap="round"/>
+          <path d="m284 116 12 10-12 10" fill="none" stroke="#a3542f" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+          <g transform="translate(36 79)">
+            <rect width="63" height="93" rx="10" fill="#fffdf9" stroke="#d7c8b7" stroke-width="2"/>
+            <path d="M14 24h35M14 37h28M14 56h35M14 69h23" stroke="#bca995" stroke-width="4" stroke-linecap="round"/>
+            <circle cx="48" cy="72" r="13" fill="#a3542f"/><path d="m42 72 4 4 8-9" fill="none" stroke="white" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+          </g>
+          <g transform="translate(143 75)">
+            <path d="m8 25 43-20 42 20-42 21z" fill="#d9a77f" stroke="#9a6547" stroke-width="2"/>
+            <path d="M8 25v54l43 22V46M93 25v54L51 101" fill="#c98f63" stroke="#9a6547" stroke-width="2" stroke-linejoin="round"/>
+            <path d="M51 46v55M35 17l43 21" stroke="#fff1df" stroke-width="7"/>
+          </g>
+          <g transform="translate(273 91)">
+            <circle cx="24" cy="30" r="24" fill="#e6f0e8"/>
+            <path d="m12 30 8 8 17-18" fill="none" stroke="#3d7659" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/>
+            <path d="M7 67h34" stroke="#bca995" stroke-width="4" stroke-linecap="round"/>
+          </g>
+          <text x="66" y="198" text-anchor="middle" fill="#493326" font-size="12">ออเดอร์</text>
+          <text x="194" y="198" text-anchor="middle" fill="#493326" font-size="12">หยิบ · แพ็ก</text>
+          <text x="297" y="198" text-anchor="middle" fill="#493326" font-size="12">ส่งถึง (เดโม)</text>
+        </svg>
+      </div>
+    </header>
+
+    <section class="panel" aria-labelledby="flowTitle">
+      <h2 id="flowTitle">ขั้นตอนจัดการคำสั่งซื้อ</h2>
+      <p class="section-intro">ดำเนินการตามลำดับ ตรวจสอบข้อมูลและสถานะทุกครั้งก่อนยืนยัน</p>
+      <div class="flow">
+        <div class="flow-step">
+          <svg viewBox="0 0 48 48" role="img" aria-label="ออเดอร์"><rect x="8" y="5" width="31" height="38" rx="5" fill="#fff" stroke="#a3542f" stroke-width="2"/><path d="M15 16h17M15 23h17M15 30h10" stroke="#bd9b7c" stroke-width="3" stroke-linecap="round"/></svg>
+          <b>1 · ออเดอร์</b><span>เลือกออเดอร์ตัวอย่าง</span>
+        </div>
+        <div class="flow-step">
+          <svg viewBox="0 0 48 48" role="img" aria-label="ยืนยันการชำระเงินเดโม"><circle cx="24" cy="24" r="18" fill="#fbf0df"/><path d="m15 24 6 6 13-14" fill="none" stroke="#a3542f" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/></svg>
+          <b>2 · ตรวจสอบ</b><span>ยืนยันชำระเงินจำลอง</span>
+        </div>
+        <div class="flow-step">
+          <svg viewBox="0 0 48 48" role="img" aria-label="รายการหยิบสินค้า"><path d="M8 13h32v27H8zM13 8h22v5H13z" fill="#fff" stroke="#a3542f" stroke-width="2"/><path d="M15 22h18M15 28h18M15 34h10" stroke="#bd9b7c" stroke-width="2.5" stroke-linecap="round"/></svg>
+          <b>3 · สร้างใบหยิบ</b><span>ใช้ล็อตที่ระบบจอง</span>
+        </div>
+        <div class="flow-step">
+          <svg viewBox="0 0 48 48" role="img" aria-label="หยิบสินค้า"><path d="m8 17 16-9 16 9v20l-16 8-16-8z" fill="#f3e5db" stroke="#a3542f" stroke-width="2"/><path d="M8 17l16 9 16-9M24 26v19M17 13l16 9" fill="none" stroke="#a3542f" stroke-width="2"/></svg>
+          <b>4 · หยิบ · แพ็ก</b><span>ใส่รหัสและจำนวน</span>
+        </div>
+        <div class="flow-step">
+          <svg viewBox="0 0 48 48" role="img" aria-label="บันทึกจัดส่ง"><path d="M5 14h23v21H5zM28 21h9l7 8v6H28z" fill="#fff" stroke="#a3542f" stroke-width="2" stroke-linejoin="round"/><circle cx="14" cy="37" r="4" fill="#3d7659"/><circle cx="36" cy="37" r="4" fill="#3d7659"/><path d="M32 24h5l4 5H32z" fill="#e6f0e8"/></svg>
+          <b>5 · จัดส่ง</b><span>เลขพัสดุ (ข้อมูลทดสอบ)</span>
+        </div>
+        <div class="flow-step">
+          <svg viewBox="0 0 48 48" role="img" aria-label="ตรวจสอบประวัติ"><circle cx="24" cy="24" r="18" fill="#e6f0e8"/><path d="m14 24 7 7 14-16" fill="none" stroke="#3d7659" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/></svg>
+          <b>6 · ตรวจผล</b><span>สถานะสำเร็จและประวัติ</span>
+        </div>
+      </div>
+    </section>
+
+    <section class="panel" aria-labelledby="screenTitle">
+      <div class="layout">
+        <div>
+          <h2 id="screenTitle">ส่วนต่าง ๆ ของหน้าหลังบ้าน</h2>
+          <p class="section-intro">เลือกเมนูตามงานที่ต้องทำ และตรวจสอบรายละเอียดก่อนบันทึกทุกครั้ง</p>
+          <ul class="checklist">
+            <li><span>1</span><div><b>เมนูด้านซ้าย</b>เปลี่ยนหน้าระหว่างภาพรวม ออเดอร์ และงานหยิบ · แพ็ก</div></li>
+            <li><span>2</span><div><b>แถบด้านบน</b>แสดงบัญชีที่เข้าสู่ระบบและสถานะการเชื่อมต่อ</div></li>
+            <li><span>3</span><div><b>ปุ่มสีน้ำตาล</b>มักเป็นการยืนยันขั้นตอน อ่านชื่อปุ่มก่อนกดทุกครั้ง</div></li>
+            <li><span>4</span><div><b>ปุ่มคู่มือ</b>เปิดเอกสารนี้อีกแท็บ และพิมพ์หรือบันทึกเป็น PDF ได้</div></li>
+          </ul>
+        </div>
+        <svg class="layout-figure" viewBox="0 0 560 320" role="img" aria-labelledby="layoutTitle layoutDesc">
+          <title id="layoutTitle">แผนภาพส่วนต่าง ๆ ของหลังบ้าน</title>
+          <desc id="layoutDesc">แถบเมนูด้านซ้าย แถบสถานะด้านบน พื้นที่รายการตรงกลาง และปุ่มทำงานหลัก</desc>
+          <rect x="15" y="18" width="530" height="284" rx="15" fill="#fffdf9" stroke="#d8caba" stroke-width="2"/>
+          <path d="M30 33h95v254H30z" fill="#493326"/>
+          <text x="47" y="58" fill="#fff" font-size="14" font-weight="700">คุณถั่ว</text>
+          <rect x="42" y="77" width="70" height="22" rx="5" fill="#6b4b37"/>
+          <rect x="42" y="110" width="70" height="10" rx="5" fill="#d8caba"/>
+          <rect x="42" y="135" width="70" height="10" rx="5" fill="#d8caba"/>
+          <rect x="42" y="160" width="70" height="10" rx="5" fill="#d8caba"/>
+          <rect x="42" y="185" width="70" height="10" rx="5" fill="#d8caba"/>
+          <rect x="143" y="36" width="385" height="46" rx="8" fill="#faf7f2"/>
+          <text x="160" y="56" fill="#81766d" font-size="11">KRUN THUA / คำสั่งซื้อ</text>
+          <text x="160" y="73" fill="#493326" font-size="15" font-weight="700">คำสั่งซื้อจากช่องทาง</text>
+          <rect x="435" y="48" width="77" height="25" rx="6" fill="#fff" stroke="#e8dfd4"/>
+          <text x="474" y="65" text-anchor="middle" fill="#493326" font-size="10">คู่มือ</text>
+          <rect x="143" y="94" width="385" height="44" rx="8" fill="#fbf0df" stroke="#e7d2ab"/>
+          <text x="160" y="121" fill="#765322" font-size="11">โหมดสาธิต · ไม่ใช่การชำระเงินจริง</text>
+          <rect x="143" y="151" width="385" height="121" rx="8" fill="#fff" stroke="#e8dfd4"/>
+          <path d="M158 177h355M158 209h355M158 241h355" stroke="#eee6dd" stroke-width="2"/>
+          <rect x="419" y="184" width="91" height="18" rx="6" fill="#a3542f"/>
+          <rect x="419" y="216" width="91" height="18" rx="6" fill="#f3e5db"/>
+          <rect x="419" y="248" width="91" height="18" rx="6" fill="#f3e5db"/>
+          <text x="161" y="170" fill="#75695f" font-size="10">รายการ / สถานะ</text>
+          <text x="464" y="197" text-anchor="middle" fill="#fff" font-size="9">ทำขั้นตอนถัดไป</text>
+          <circle cx="82" cy="87" r="13" fill="#fff" stroke="#a3542f" stroke-width="2"/>
+          <text x="82" y="92" text-anchor="middle" fill="#a3542f" font-size="12" font-weight="700">1</text>
+          <circle cx="476" cy="60" r="13" fill="#fff" stroke="#a3542f" stroke-width="2"/>
+          <text x="476" y="65" text-anchor="middle" fill="#a3542f" font-size="12" font-weight="700">2</text>
+          <circle cx="464" cy="193" r="13" fill="#fff" stroke="#a3542f" stroke-width="2"/>
+          <text x="464" y="198" text-anchor="middle" fill="#a3542f" font-size="12" font-weight="700">3</text>
+        </svg>
+      </div>
+    </section>
+
+    <section class="panel" aria-labelledby="stepsTitle">
+      <h2 id="stepsTitle">ทดลองออเดอร์หนึ่งรายการ ตั้งแต่ต้นจนจบ</h2>
+      <p class="section-intro">ใช้เฉพาะออเดอร์ที่ระบุ TEST ONLY หรือออเดอร์ตัวอย่างที่ผู้ดูแลเตรียมไว้ ตรวจชื่อออเดอร์และจำนวนก่อนยืนยัน</p>
+      <div class="steps">
+        <article class="step">
+          <div class="step-icon"><svg viewBox="0 0 32 32" aria-hidden="true"><rect x="5" y="4" width="22" height="24" rx="4" fill="none" stroke="currentColor" stroke-width="2"/><path d="M10 11h12M10 16h12M10 21h7" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg></div>
+          <div><h3>1. เปิดคำสั่งซื้อ</h3><p>เลือกเมนู <b>คำสั่งซื้อจากช่องทาง</b> ดูชื่อออเดอร์ สินค้า จำนวน และสถานะ หากไม่มีออเดอร์ที่รอ ให้ผู้ดูแลเตรียมข้อมูลตัวอย่างก่อนเริ่ม</p></div>
+        </article>
+        <article class="step">
+          <div class="step-icon"><svg viewBox="0 0 32 32" aria-hidden="true"><circle cx="16" cy="16" r="12" fill="none" stroke="currentColor" stroke-width="2"/><path d="m10 16 4 4 8-9" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
+          <div><h3>2. ยืนยันชำระเงินจำลอง</h3><p>กด <b>ตรวจสอบชำระเงิน · ยืนยันออเดอร์</b> เฉพาะออเดอร์เดโม ระบบจะเปลี่ยนสถานะและจองสต็อกตาม flow</p><div class="tip">ปุ่มนี้ไม่ได้เรียกธนาคารหรือ Payment Gateway</div></div>
+        </article>
+        <article class="step">
+          <div class="step-icon"><svg viewBox="0 0 32 32" aria-hidden="true"><path d="M6 9h20v19H6zM10 5h12v4" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/><path d="M11 15h10M11 20h10M11 24h6" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg></div>
+          <div><h3>3. สร้างใบหยิบและหยิบสินค้า</h3><p>เมื่อออเดอร์ได้รับการยืนยันแล้ว กด <b>สร้างใบหยิบสินค้า</b> จากนั้นเปิดหน้า <b>หยิบ · แพ็ก · จัดส่ง</b> ตรวจ SKU หรือบาร์โค้ด ล็อต ตำแหน่งจัดเก็บ และบันทึกจำนวนที่หยิบจริง</p><div class="tip">ตรวจล็อตและตำแหน่งจัดเก็บบนใบหยิบ และอย่าหยิบเกินจำนวนที่เหลือ</div></div>
+        </article>
+        <article class="step">
+          <div class="step-icon"><svg viewBox="0 0 32 32" aria-hidden="true"><path d="m4 10 12-6 12 6v15l-12 6-12-6zM4 10l12 7 12-7M16 17v14" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/></svg></div>
+          <div><h3>4. ยืนยันหยิบและตรวจแพ็ก</h3><p>หลังจำนวนที่หยิบครบ กด <b>ยืนยันหยิบครบ · ตัดสต็อก</b> แล้วไปตรวจรายการในคิวแพ็ก กด <b>ตรวจและยืนยันแพ็ก</b> เมื่อข้อมูลตัวอย่างตรงกัน</p></div>
+        </article>
+        <article class="step">
+          <div class="step-icon"><svg viewBox="0 0 32 32" aria-hidden="true"><path d="M3 9h17v15H3zM20 14h5l4 5v5h-9z" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/><circle cx="9" cy="26" r="2.5" fill="currentColor"/><circle cx="24" cy="26" r="2.5" fill="currentColor"/></svg></div>
+          <div><h3>5. บันทึกการจัดส่งทดสอบ</h3><p>กด <b>บันทึกจัดส่ง</b> แล้วกรอกชื่อบริษัทขนส่งและเลขพัสดุที่ระบุชัดว่าเป็นข้อมูลทดสอบ เช่น <b>TEST ONLY</b> หรือ <b>TEST-NO-SHIP</b></p><div class="tip">อย่าใช้เลขพัสดุหรือข้อมูลผู้รับจริง ขั้นตอนนี้ไม่ติดต่อบริษัทขนส่ง</div></div>
+        </article>
+        <article class="step">
+          <div class="step-icon"><svg viewBox="0 0 32 32" aria-hidden="true"><circle cx="16" cy="16" r="12" fill="none" stroke="currentColor" stroke-width="2"/><path d="m9 16 5 5 9-10" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
+          <div><h3>6. ยืนยันส่งถึงและตรวจประวัติ</h3><p>กลับไปหน้าออเดอร์ กด <b>ยืนยันส่งถึงผู้รับ</b> เพื่อจบสถานะสาธิต แล้วตรวจผลในออเดอร์และหน้า <b>รายงานและประวัติ</b></p></div>
+        </article>
+      </div>
+    </section>
+
+    <section class="panel" aria-labelledby="rolesTitle">
+      <h2 id="rolesTitle">ถ้าปุ่มหรือเมนูไม่เหมือนกัน</h2>
+      <p class="section-intro">เมนูและปุ่มที่เห็นขึ้นอยู่กับบทบาทของบัญชี หากต้องใช้สิทธิ์เพิ่มเติม ให้ติดต่อผู้ดูแลระบบ ไม่ควรใช้บัญชีของผู้อื่น</p>
+      <div class="role-grid">
+        <div class="role"><b>ฝ่ายขาย</b><br>ดูแลคำสั่งซื้อ ตรวจสอบการชำระเงิน ตอบแชต และบันทึกข้อมูลจัดส่งตามสิทธิ์</div>
+        <div class="role"><b>ทีมคลัง</b><br>ตรวจรับสินค้า จัดการล็อต ทำใบหยิบ หยิบสินค้า และตรวจแพ็กตามสิทธิ์</div>
+        <div class="role"><b>ผู้จัดการ</b><br>ติดตามงานและตรวจสอบคำขอปรับยอดสต็อกตามสิทธิ์ของบัญชี</div>
+        <div class="role"><b>ผู้ดูแลระบบ</b><br>จัดการบัญชีพนักงาน บทบาท และสิทธิ์การเข้าถึง</div>
+      </div>
+    </section>
+
+    <section class="panel" aria-labelledby="troubleTitle">
+      <h2 id="troubleTitle">ติดตรงไหน แก้แบบนี้ก่อน</h2>
+      <ul class="checklist">
+        <li><span>?</span><div><b>ไม่เห็นปุ่มทำงาน</b>ตรวจบทบาทบัญชีและสถานะออเดอร์ หากยังไม่เห็นให้แจ้งผู้ดูแล</div></li>
+        <li><span>?</span><div><b>สร้างใบหยิบไม่ได้</b>ตรวจว่าออเดอร์ยืนยันแล้วและมีสต็อกพร้อมหยิบในล็อตที่ยังไม่หมดอายุ</div></li>
+        <li><span>?</span><div><b>หยิบไม่ครบหรือรหัสไม่ผ่าน</b>เทียบ SKU/บาร์โค้ดกับสินค้า และดูจำนวนคงเหลือบนใบหยิบ</div></li>
+        <li><span>?</span><div><b>ข้อมูลไม่อัปเดต</b>กดรีเฟรชหน้า หรือออกแล้วเข้าสู่ระบบใหม่ หากมีข้อความผิดพลาดให้จดข้อความและชื่อหน้าไว้</div></li>
+      </ul>
+    </section>
+
+    <section class="panel warning" aria-label="ข้อควรระวังสำหรับข้อมูลเดโม">
+      <strong>ก่อนเริ่มให้เพื่อนลอง</strong>
+      ใช้ข้อมูลตัวอย่างเท่านั้น ไม่กรอกข้อมูลส่วนบุคคล บัตรชำระเงิน ที่อยู่จริง หรือเลขพัสดุจริง การยืนยันชำระเงิน การตัดสต็อก และสถานะขนส่งเป็นขั้นตอนจำลอง ไม่ได้ทำธุรกรรมหรือส่งสินค้าออกจริง
+    </section>
+
+    <nav class="support" aria-label="ทางลัด">
+      <a class="primary" href="backoffice.html">กลับไปทดลองในหลังบ้าน</a>
+    </nav>
+    <footer class="footer">คุณถั่ว · คู่มือทีมงานสำหรับโปรเจกต์สาธิต</footer>
+  </main>
+<script src="language-toggle.js"></script></body>
+</html>
