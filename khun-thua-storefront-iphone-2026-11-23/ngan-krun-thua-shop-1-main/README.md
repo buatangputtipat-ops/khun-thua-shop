@@ -69,3 +69,4 @@
 ตรวจ syntax ของ JavaScript, โครงสร้าง HTML, ID ซ้ำ และเส้นทางไฟล์ภายในโปรเจกต์ได้ด้วยการตรวจแบบ static แต่การยืนยันการทำงานครบทุก flow ต้องทดสอบกับ Supabase project และบัญชีพนักงานที่มีสิทธิ์จริง
 
 Typography update (2026-11-22): IBM Plex Sans Thai Looped + IBM Plex Sans via Google Fonts (SIL Open Font License); increased base text sizing and back-office table/navigation legibility. Requires internet access to load Google Fonts.
+Trigger first GitHub deployment for KRUN THUA.
