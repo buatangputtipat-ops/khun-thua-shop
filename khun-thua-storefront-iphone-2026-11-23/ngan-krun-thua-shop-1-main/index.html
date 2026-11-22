@@ -715,6 +715,39 @@ button,a,input,select,textarea{-webkit-tap-highlight-color:transparent}
   .butter-flow-real{left:-38%;width:176%;height:98%}
 }
 
+/* Desktop restoration: phone-only artwork scaling must never move the desktop hero.
+   Restore the original desktop composition and jar anchors from the pre-mobile layout. */
+@media (min-width:761px){
+  .hero-editorial{
+    display:grid;
+    grid-template-columns:minmax(340px,.76fr) minmax(0,1.5fr);
+    gap:0;
+    width:100%;max-width:none;min-width:0;
+    margin:0;
+    min-height:min(790px,calc(100svh - 76px));
+    padding:clamp(32px,5vw,76px) clamp(20px,4vw,64px) 92px;
+    overflow:hidden;
+  }
+  .hero-copy{grid-column:1;grid-row:1;width:auto;max-width:560px;min-width:0;padding:0;overflow:visible;text-align:left}
+  .hero-stage{
+    grid-column:2;grid-row:1;justify-self:stretch;
+    width:100%;max-width:none;min-width:0;
+    min-height:clamp(450px,53vw,680px);
+    margin:0;padding:0;overflow:visible;
+  }
+  .butter-flow-real{left:-18%;top:2%;width:138%;height:96%;max-width:none;opacity:1;object-fit:contain}
+  .floating-jar{max-width:none;max-height:none;object-fit:contain}
+  .jar-original{left:39%;right:auto;top:4%;width:clamp(210px,25vw,360px);height:clamp(310px,38vw,520px)}
+  .jar-pistachio{left:5%;right:auto;top:30%;width:clamp(170px,20vw,285px);height:clamp(260px,32vw,430px)}
+  .jar-chocolate{right:0;left:auto;top:30%;width:clamp(175px,21vw,300px);height:clamp(265px,33vw,440px)}
+}
+@media (min-width:761px) and (max-width:1050px){
+  .hero-editorial{grid-template-columns:minmax(280px,.7fr) minmax(0,1.3fr);min-height:650px;padding-left:28px;padding-right:28px}
+  .hero-stage{min-height:520px}
+  .jar-original{width:clamp(190px,25vw,290px);height:440px}
+  .jar-pistachio,.jar-chocolate{width:clamp(155px,20vw,230px);height:350px}
+}
+
 </style></head><body>
 <a class="skip-link" href="#mainContent">ข้ามไปยังเนื้อหาหลัก</a>
 <header class="top" id="top">
